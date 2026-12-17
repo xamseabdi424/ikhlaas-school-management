@@ -6,10 +6,10 @@ export const metadata: Metadata = {
   description: 'IKHLAAS PRIMARY, INTERMEDIATE & KG SCHOOL'
 };
 
-export default function RootLayout({children}: Readonly＜{children: React.ReactNode}＞) {
+export default function RootLayout({children}: Readonly&lt;{children: React.ReactNode}>) {
   return (
-    ＜html lang='en'＞
-      ＜body＞{children}＜/body＞
-    ＜/html＞
+    &lt;html lang='en'>
+      &lt;body>{children}&lt;/body>
+    &lt;/html>
   );
 }
