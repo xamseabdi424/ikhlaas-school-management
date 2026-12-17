@@ -1,0 +1,9 @@
+{
+  "name": "IKHLAAS School Management",
+  "short_name": "IKHLAAS",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f8f6",
+  "theme_color": "#103d32",
+  "description": "IKHLAAS PRIMARY, INTERMEDIATE & KG SCHOOL"
+}
