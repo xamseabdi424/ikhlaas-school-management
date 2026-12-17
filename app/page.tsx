@@ -29,7 +29,7 @@ type Page = 'dashboard' | 'students' | 'teachers' | 'classes' | 'fees' | 'attend
 
 const CLASS_OPTIONS = ['KG', 'Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5', 'Class 6', 'Class 7', 'Class 8'];
 
-const translations: Record&lt;string, Record&lt;'en' | 'so', string&gt;&gt; = {
+const translations: Record＜string, Record＜'en' | 'so', string＞＞ = {
  dashboard: { en: 'Dashboard', so: 'Shaxda Guud' },
  students: { en: 'Students', so: 'Ardayda' },
  teachers: { en: 'Teachers', so: 'Macallimiinta' },
@@ -55,15 +55,15 @@ const translations: Record&lt;string, Record&lt;'en' | 'so', string&gt;&gt; = {
 };
 
 export default function Home() {
-  const [lang, setLang] = useState&lt;'en' | 'so'&gt;('en');
-  const [page, setPage] = useState&lt;Page&gt;('dashboard');
+  const [lang, setLang] = useState＜'en' | 'so'＞('en');
+  const [page, setPage] = useState＜Page＞('dashboard');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [user, setUser] = useState&lt;{ email?: string } | null&gt;(null);
+  const [user, setUser] = useState＜{ email?: string } | null＞(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [students, setStudents] = useState&lt;Student[]&gt;([]);
-  const [teachers, setTeachers] = useState&lt;Teacher[]&gt;([]);
+  const [students, setStudents] = useState＜Student[]＞([]);
+  const [teachers, setTeachers] = useState＜Teacher[]＞([]);
   const [showAddForm, setShowAddForm] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [formData, setFormData] = useState({
@@ -74,38 +74,38 @@ export default function Home() {
     guardian_phone: '',
   });
 
-  const t = (key: keyof typeof translations) =&gt; translations[key]?.[lang] || String(key);
+  const t = (key: keyof typeof translations) =＞ translations[key]?.[lang] || String(key);
 
-  useEffect(() =&gt; {
+  useEffect(() =＞ {
     if (!supabase) return;
-    supabase.auth.getSession().then(({ data: { session } }) =&gt; {
+    supabase.auth.getSession().then(({ data: { session } }) =＞ {
       setUser(session?.user ?? null);
     });
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) =&gt; {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) =＞ {
       setUser(session?.user ?? null);
     });
-    return () =&gt; subscription.unsubscribe();
+    return () =＞ subscription.unsubscribe();
   }, []);
 
-  useEffect(() =&gt; {
+  useEffect(() =＞ {
     if (!supabase || !user) return;
     fetchStudents();
     fetchTeachers();
   }, [user]);
 
-  const fetchStudents = async () =&gt; {
+  const fetchStudents = async () =＞ {
     if (!supabase) return;
     const { data } = await supabase.from('students').select('*');
     if (data) setStudents(data as Student[]);
   };
 
-  const fetchTeachers = async () =&gt; {
+  const fetchTeachers = async () =＞ {
     if (!supabase) return;
     const { data } = await supabase.from('teachers').select('*');
     if (data) setTeachers(data as Teacher[]);
   };
 
-  const handleSignIn = async (e: React.FormEvent) =&gt; {
+  const handleSignIn = async (e: React.FormEvent) =＞ {
     e.preventDefault();
     if (!supabase) return;
     setLoading(true);
@@ -115,13 +115,13 @@ export default function Home() {
     setLoading(false);
   };
 
-  const handleSignOut = async () =&gt; {
+  const handleSignOut = async () =＞ {
     if (!supabase) return;
     await supabase.auth.signOut();
     setUser(null);
   };
 
-  const handleAddStudent = async (e: React.FormEvent) =&gt; {
+  const handleAddStudent = async (e: React.FormEvent) =＞ {
     e.preventDefault();
     if (!supabase) return;
     const admission_no = `ADM-${Date.now()}`;
@@ -147,277 +147,277 @@ export default function Home() {
 
   if (!supabase) {
     return (
-      &lt;div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', backgroundColor: '#f0fdf4', padding: '20px' }}&gt;
-        &lt;div style={{ backgroundColor: 'white', borderRadius: '12px', padding: '40px', maxWidth: '520px', textAlign: 'center', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}&gt;
-          &lt;h1 style={{ color: '#16a34a', fontSize: '24px', marginBottom: '16px' }}&gt;IKHLAAS School Management&lt;/h1&gt;
-          &lt;p style={{ color: '#374151', fontSize: '16px', lineHeight: '1.6' }}&gt;
+      ＜div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', backgroundColor: '#f0fdf4', padding: '20px' }}＞
+        ＜div style={{ backgroundColor: 'white', borderRadius: '12px', padding: '40px', maxWidth: '520px', textAlign: 'center', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}＞
+          ＜h1 style={{ color: '#16a34a', fontSize: '24px', marginBottom: '16px' }}＞IKHLAAS School Management＜/h1＞
+          ＜p style={{ color: '#374151', fontSize: '16px', lineHeight: '1.6' }}＞
             {translations.setupMessage[lang]}
-          &lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
+          ＜/p＞
+        ＜/div＞
+      ＜/div＞
     );
   }
 
   if (!user) {
     return (
-      &lt;div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', backgroundColor: '#f0fdf4', padding: '20px' }}&gt;
-        &lt;div style={{ backgroundColor: 'white', borderRadius: '12px', padding: '40px', width: '100%', maxWidth: '400px', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}&gt;
-          &lt;div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}&gt;
-            &lt;h1 style={{ color: '#16a34a', fontSize: '20px', margin: 0 }}&gt;IKHLAAS School&lt;/h1&gt;
-            &lt;button
-              onClick={() =&gt; setLang(lang === 'en' ? 'so' : 'en')}
+      ＜div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', backgroundColor: '#f0fdf4', padding: '20px' }}＞
+        ＜div style={{ backgroundColor: 'white', borderRadius: '12px', padding: '40px', width: '100%', maxWidth: '400px', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}＞
+          ＜div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}＞
+            ＜h1 style={{ color: '#16a34a', fontSize: '20px', margin: 0 }}＞IKHLAAS School＜/h1＞
+            ＜button
+              onClick={() =＞ setLang(lang === 'en' ? 'so' : 'en')}
               style={{ padding: '4px 10px', backgroundColor: '#dcfce7', border: 'none', borderRadius: '6px', cursor: 'pointer', color: '#16a34a', fontWeight: 'bold', fontSize: '12px' }}
-            &gt;
+            ＞
               {lang === 'en' ? 'Soomaali' : 'English'}
-            &lt;/button&gt;
-          &lt;/div&gt;
-          {error &amp;&amp; &lt;p style={{ color: '#dc2626', marginBottom: '12px', fontSize: '14px' }}&gt;{error}&lt;/p&gt;}
-          &lt;form onSubmit={handleSignIn}&gt;
-            &lt;div style={{ marginBottom: '16px' }}&gt;
-              &lt;label style={{ display: 'block', marginBottom: '4px', color: '#374151', fontWeight: '500', fontSize: '14px' }}&gt;{t('email')}&lt;/label&gt;
-              &lt;input
-                type=&quot;email&quot;
+            ＜/button＞
+          ＜/div＞
+          {error && ＜p style={{ color: '#dc2626', marginBottom: '12px', fontSize: '14px' }}＞{error}＜/p＞}
+          ＜form onSubmit={handleSignIn}＞
+            ＜div style={{ marginBottom: '16px' }}＞
+              ＜label style={{ display: 'block', marginBottom: '4px', color: '#374151', fontWeight: '500', fontSize: '14px' }}＞{t('email')}＜/label＞
+              ＜input
+                type="email"
                 value={email}
-                onChange={(e) =&gt; setEmail(e.target.value)}
+                onChange={(e) =＞ setEmail(e.target.value)}
                 required
                 style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #d1d5db', fontSize: '14px', boxSizing: 'border-box' }}
-              /&gt;
-            &lt;/div&gt;
-            &lt;div style={{ marginBottom: '20px' }}&gt;
-              &lt;label style={{ display: 'block', marginBottom: '4px', color: '#374151', fontWeight: '500', fontSize: '14px' }}&gt;{t('password')}&lt;/label&gt;
-              &lt;input
-                type=&quot;password&quot;
+              /＞
+            ＜/div＞
+            ＜div style={{ marginBottom: '20px' }}＞
+              ＜label style={{ display: 'block', marginBottom: '4px', color: '#374151', fontWeight: '500', fontSize: '14px' }}＞{t('password')}＜/label＞
+              ＜input
+                type="password"
                 value={password}
-                onChange={(e) =&gt; setPassword(e.target.value)}
+                onChange={(e) =＞ setPassword(e.target.value)}
                 required
                 style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #d1d5db', fontSize: '14px', boxSizing: 'border-box' }}
-              /&gt;
-            &lt;/div&gt;
-            &lt;button
-              type=&quot;submit&quot;
+              /＞
+            ＜/div＞
+            ＜button
+              type="submit"
               disabled={loading}
               style={{ width: '100%', padding: '12px', backgroundColor: '#16a34a', color: 'white', border: 'none', borderRadius: '8px', fontSize: '16px', fontWeight: 'bold', cursor: 'pointer' }}
-            &gt;
+            ＞
               {loading ? '...' : t('signIn')}
-            &lt;/button&gt;
-          &lt;/form&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
+            ＜/button＞
+          ＜/form＞
+        ＜/div＞
+      ＜/div＞
     );
   }
 
-  const renderContent = () =&gt; {
+  const renderContent = () =＞ {
     if (pendingPages.includes(page)) {
       return (
-        &lt;div style={{ padding: '40px', textAlign: 'center' }}&gt;
-          &lt;p style={{ color: '#6b7280', fontSize: '18px' }}&gt;Module setup pending&lt;/p&gt;
-        &lt;/div&gt;
+        ＜div style={{ padding: '40px', textAlign: 'center' }}＞
+          ＜p style={{ color: '#6b7280', fontSize: '18px' }}＞Module setup pending＜/p＞
+        ＜/div＞
       );
     }
 
     switch (page) {
       case 'dashboard':
         return (
-          &lt;div&gt;
-            &lt;h2 style={{ color: '#16a34a', marginBottom: '24px', fontSize: '22px' }}&gt;{t('dashboard')}&lt;/h2&gt;
-            &lt;div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '16px' }}&gt;
-              &lt;div style={{ backgroundColor: '#dcfce7', borderRadius: '12px', padding: '24px', textAlign: 'center' }}&gt;
-                &lt;p style={{ fontSize: '36px', fontWeight: 'bold', color: '#16a34a', margin: 0 }}&gt;{students.length}&lt;/p&gt;
-                &lt;p style={{ color: '#374151', marginTop: '8px', fontSize: '14px' }}&gt;{t('totalStudents')}&lt;/p&gt;
-              &lt;/div&gt;
-              &lt;div style={{ backgroundColor: '#dcfce7', borderRadius: '12px', padding: '24px', textAlign: 'center' }}&gt;
-                &lt;p style={{ fontSize: '36px', fontWeight: 'bold', color: '#16a34a', margin: 0 }}&gt;{teachers.length}&lt;/p&gt;
-                &lt;p style={{ color: '#374151', marginTop: '8px', fontSize: '14px' }}&gt;{t('totalTeachers')}&lt;/p&gt;
-              &lt;/div&gt;
-              &lt;div style={{ backgroundColor: '#dcfce7', borderRadius: '12px', padding: '24px', textAlign: 'center' }}&gt;
-                &lt;p style={{ fontSize: '36px', fontWeight: 'bold', color: '#16a34a', margin: 0 }}&gt;{CLASS_OPTIONS.length}&lt;/p&gt;
-                &lt;p style={{ color: '#374151', marginTop: '8px', fontSize: '14px' }}&gt;{t('totalClasses')}&lt;/p&gt;
-              &lt;/div&gt;
-            &lt;/div&gt;
-          &lt;/div&gt;
+          ＜div＞
+            ＜h2 style={{ color: '#16a34a', marginBottom: '24px', fontSize: '22px' }}＞{t('dashboard')}＜/h2＞
+            ＜div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '16px' }}＞
+              ＜div style={{ backgroundColor: '#dcfce7', borderRadius: '12px', padding: '24px', textAlign: 'center' }}＞
+                ＜p style={{ fontSize: '36px', fontWeight: 'bold', color: '#16a34a', margin: 0 }}＞{students.length}＜/p＞
+                ＜p style={{ color: '#374151', marginTop: '8px', fontSize: '14px' }}＞{t('totalStudents')}＜/p＞
+              ＜/div＞
+              ＜div style={{ backgroundColor: '#dcfce7', borderRadius: '12px', padding: '24px', textAlign: 'center' }}＞
+                ＜p style={{ fontSize: '36px', fontWeight: 'bold', color: '#16a34a', margin: 0 }}＞{teachers.length}＜/p＞
+                ＜p style={{ color: '#374151', marginTop: '8px', fontSize: '14px' }}＞{t('totalTeachers')}＜/p＞
+              ＜/div＞
+              ＜div style={{ backgroundColor: '#dcfce7', borderRadius: '12px', padding: '24px', textAlign: 'center' }}＞
+                ＜p style={{ fontSize: '36px', fontWeight: 'bold', color: '#16a34a', margin: 0 }}＞{CLASS_OPTIONS.length}＜/p＞
+                ＜p style={{ color: '#374151', marginTop: '8px', fontSize: '14px' }}＞{t('totalClasses')}＜/p＞
+              ＜/div＞
+            ＜/div＞
+          ＜/div＞
         );
 
       case 'students':
         return (
-          &lt;div&gt;
-            &lt;div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}&gt;
-              &lt;h2 style={{ color: '#16a34a', fontSize: '22px', margin: 0 }}&gt;{t('students')}&lt;/h2&gt;
-              &lt;button
-                onClick={() =&gt; setShowAddForm(!showAddForm)}
+          ＜div＞
+            ＜div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}＞
+              ＜h2 style={{ color: '#16a34a', fontSize: '22px', margin: 0 }}＞{t('students')}＜/h2＞
+              ＜button
+                onClick={() =＞ setShowAddForm(!showAddForm)}
                 style={{ padding: '10px 20px', backgroundColor: '#16a34a', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '14px' }}
-              &gt;
+              ＞
                 {t('addStudent')}
-              &lt;/button&gt;
-            &lt;/div&gt;
-            {showAddForm &amp;&amp; (
-              &lt;form onSubmit={handleAddStudent} style={{ backgroundColor: 'white', borderRadius: '12px', padding: '24px', marginBottom: '20px', boxShadow: '0 2px 4px rgba(0,0,0,0.1)' }}&gt;
-                &lt;div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', marginBottom: '16px' }}&gt;
-                  &lt;div&gt;
-                    &lt;label style={{ display: 'block', marginBottom: '4px', color: '#374151', fontSize: '14px' }}&gt;{t('fullName')}&lt;/label&gt;
-                    &lt;input
-                      type=&quot;text&quot;
+              ＜/button＞
+            ＜/div＞
+            {showAddForm && (
+              ＜form onSubmit={handleAddStudent} style={{ backgroundColor: 'white', borderRadius: '12px', padding: '24px', marginBottom: '20px', boxShadow: '0 2px 4px rgba(0,0,0,0.1)' }}＞
+                ＜div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', marginBottom: '16px' }}＞
+                  ＜div＞
+                    ＜label style={{ display: 'block', marginBottom: '4px', color: '#374151', fontSize: '14px' }}＞{t('fullName')}＜/label＞
+                    ＜input
+                      type="text"
                       value={formData.full_name}
-                      onChange={(e) =&gt; setFormData({ ...formData, full_name: e.target.value })}
+                      onChange={(e) =＞ setFormData({ ...formData, full_name: e.target.value })}
                       required
                       style={{ width: '100%', padding: '8px', borderRadius: '6px', border: '1px solid #d1d5db', boxSizing: 'border-box', fontSize: '14px' }}
-                    /&gt;
-                  &lt;/div&gt;
-                  &lt;div&gt;
-                    &lt;label style={{ display: 'block', marginBottom: '4px', color: '#374151', fontSize: '14px' }}&gt;{t('gender')}&lt;/label&gt;
-                    &lt;select
+                    /＞
+                  ＜/div＞
+                  ＜div＞
+                    ＜label style={{ display: 'block', marginBottom: '4px', color: '#374151', fontSize: '14px' }}＞{t('gender')}＜/label＞
+                    ＜select
                       value={formData.gender}
-                      onChange={(e) =&gt; setFormData({ ...formData, gender: e.target.value })}
+                      onChange={(e) =＞ setFormData({ ...formData, gender: e.target.value })}
                       required
                       style={{ width: '100%', padding: '8px', borderRadius: '6px', border: '1px solid #d1d5db', boxSizing: 'border-box', fontSize: '14px' }}
-                    &gt;
-                      &lt;option value=&quot;&quot;&gt;--&lt;/option&gt;
-                      &lt;option value=&quot;Male&quot;&gt;Male&lt;/option&gt;
-                      &lt;option value=&quot;Female&quot;&gt;Female&lt;/option&gt;
-                    &lt;/select&gt;
-                  &lt;/div&gt;
-                  &lt;div&gt;
-                    &lt;label style={{ display: 'block', marginBottom: '4px', color: '#374151', fontSize: '14px' }}&gt;{t('className')}&lt;/label&gt;
-                    &lt;select
+                    ＞
+                      ＜option value=""＞--＜/option＞
+                      ＜option value="Male"＞Male＜/option＞
+                      ＜option value="Female"＞Female＜/option＞
+                    ＜/select＞
+                  ＜/div＞
+                  ＜div＞
+                    ＜label style={{ display: 'block', marginBottom: '4px', color: '#374151', fontSize: '14px' }}＞{t('className')}＜/label＞
+                    ＜select
                       value={formData.class_name}
-                      onChange={(e) =&gt; setFormData({ ...formData, class_name: e.target.value })}
+                      onChange={(e) =＞ setFormData({ ...formData, class_name: e.target.value })}
                       required
                       style={{ width: '100%', padding: '8px', borderRadius: '6px', border: '1px solid #d1d5db', boxSizing: 'border-box', fontSize: '14px' }}
-                    &gt;
-                      &lt;option value=&quot;&quot;&gt;--&lt;/option&gt;
-                      {CLASS_OPTIONS.map((c) =&gt; (
-                        &lt;option key={c} value={c}&gt;{c}&lt;/option&gt;
+                    ＞
+                      ＜option value=""＞--＜/option＞
+                      {CLASS_OPTIONS.map((c) =＞ (
+                        ＜option key={c} value={c}＞{c}＜/option＞
                       ))}
-                    &lt;/select&gt;
-                  &lt;/div&gt;
-                  &lt;div&gt;
-                    &lt;label style={{ display: 'block', marginBottom: '4px', color: '#374151', fontSize: '14px' }}&gt;{t('guardianName')}&lt;/label&gt;
-                    &lt;input
-                      type=&quot;text&quot;
+                    ＜/select＞
+                  ＜/div＞
+                  ＜div＞
+                    ＜label style={{ display: 'block', marginBottom: '4px', color: '#374151', fontSize: '14px' }}＞{t('guardianName')}＜/label＞
+                    ＜input
+                      type="text"
                       value={formData.guardian_name}
-                      onChange={(e) =&gt; setFormData({ ...formData, guardian_name: e.target.value })}
+                      onChange={(e) =＞ setFormData({ ...formData, guardian_name: e.target.value })}
                       required
                       style={{ width: '100%', padding: '8px', borderRadius: '6px', border: '1px solid #d1d5db', boxSizing: 'border-box', fontSize: '14px' }}
-                    /&gt;
-                  &lt;/div&gt;
-                  &lt;div&gt;
-                    &lt;label style={{ display: 'block', marginBottom: '4px', color: '#374151', fontSize: '14px' }}&gt;{t('guardianPhone')}&lt;/label&gt;
-                    &lt;input
-                      type=&quot;tel&quot;
+                    /＞
+                  ＜/div＞
+                  ＜div＞
+                    ＜label style={{ display: 'block', marginBottom: '4px', color: '#374151', fontSize: '14px' }}＞{t('guardianPhone')}＜/label＞
+                    ＜input
+                      type="tel"
                       value={formData.guardian_phone}
-                      onChange={(e) =&gt; setFormData({ ...formData, guardian_phone: e.target.value })}
+                      onChange={(e) =＞ setFormData({ ...formData, guardian_phone: e.target.value })}
                       required
                       style={{ width: '100%', padding: '8px', borderRadius: '6px', border: '1px solid #d1d5db', boxSizing: 'border-box', fontSize: '14px' }}
-                    /&gt;
-                  &lt;/div&gt;
-                &lt;/div&gt;
-                &lt;button
-                  type=&quot;submit&quot;
+                    /＞
+                  ＜/div＞
+                ＜/div＞
+                ＜button
+                  type="submit"
                   style={{ padding: '10px 24px', backgroundColor: '#16a34a', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}
-                &gt;
+                ＞
                   Save
-                &lt;/button&gt;
-              &lt;/form&gt;
+                ＜/button＞
+              ＜/form＞
             )}
-            &lt;div style={{ overflowX: 'auto' }}&gt;
-              &lt;table style={{ width: '100%', borderCollapse: 'collapse', backgroundColor: 'white', borderRadius: '8px', overflow: 'hidden' }}&gt;
-                &lt;thead&gt;
-                  &lt;tr style={{ backgroundColor: '#16a34a', color: 'white' }}&gt;
-                    &lt;th style={{ padding: '12px', textAlign: 'left', fontSize: '14px' }}&gt;#&lt;/th&gt;
-                    &lt;th style={{ padding: '12px', textAlign: 'left', fontSize: '14px' }}&gt;{t('fullName')}&lt;/th&gt;
-                    &lt;th style={{ padding: '12px', textAlign: 'left', fontSize: '14px' }}&gt;{t('gender')}&lt;/th&gt;
-                    &lt;th style={{ padding: '12px', textAlign: 'left', fontSize: '14px' }}&gt;{t('className')}&lt;/th&gt;
-                    &lt;th style={{ padding: '12px', textAlign: 'left', fontSize: '14px' }}&gt;Admission No&lt;/th&gt;
-                  &lt;/tr&gt;
-                &lt;/thead&gt;
-                &lt;tbody&gt;
+            ＜div style={{ overflowX: 'auto' }}＞
+              ＜table style={{ width: '100%', borderCollapse: 'collapse', backgroundColor: 'white', borderRadius: '8px', overflow: 'hidden' }}＞
+                ＜thead＞
+                  ＜tr style={{ backgroundColor: '#16a34a', color: 'white' }}＞
+                    ＜th style={{ padding: '12px', textAlign: 'left', fontSize: '14px' }}＞#＜/th＞
+                    ＜th style={{ padding: '12px', textAlign: 'left', fontSize: '14px' }}＞{t('fullName')}＜/th＞
+                    ＜th style={{ padding: '12px', textAlign: 'left', fontSize: '14px' }}＞{t('gender')}＜/th＞
+                    ＜th style={{ padding: '12px', textAlign: 'left', fontSize: '14px' }}＞{t('className')}＜/th＞
+                    ＜th style={{ padding: '12px', textAlign: 'left', fontSize: '14px' }}＞Admission No＜/th＞
+                  ＜/tr＞
+                ＜/thead＞
+                ＜tbody＞
                   {students.length === 0 ? (
-                    &lt;tr&gt;
-                      &lt;td colSpan={5} style={{ padding: '20px', textAlign: 'center', color: '#6b7280' }}&gt;
+                    ＜tr＞
+                      ＜td colSpan={5} style={{ padding: '20px', textAlign: 'center', color: '#6b7280' }}＞
                         No students found.
-                      &lt;/td&gt;
-                    &lt;/tr&gt;
+                      ＜/td＞
+                    ＜/tr＞
                   ) : (
-                    students.map((s, i) =&gt; (
-                      &lt;tr key={s.id} style={{ borderBottom: '1px solid #e5e7eb' }}&gt;
-                        &lt;td style={{ padding: '12px', fontSize: '14px' }}&gt;{i + 1}&lt;/td&gt;
-                        &lt;td style={{ padding: '12px', fontSize: '14px' }}&gt;{s.full_name}&lt;/td&gt;
-                        &lt;td style={{ padding: '12px', fontSize: '14px' }}&gt;{s.gender}&lt;/td&gt;
-                        &lt;td style={{ padding: '12px', fontSize: '14px' }}&gt;{s.class_name}&lt;/td&gt;
-                        &lt;td style={{ padding: '12px', fontSize: '14px' }}&gt;{s.admission_no}&lt;/td&gt;
-                      &lt;/tr&gt;
+                    students.map((s, i) =＞ (
+                      ＜tr key={s.id} style={{ borderBottom: '1px solid #e5e7eb' }}＞
+                        ＜td style={{ padding: '12px', fontSize: '14px' }}＞{i + 1}＜/td＞
+                        ＜td style={{ padding: '12px', fontSize: '14px' }}＞{s.full_name}＜/td＞
+                        ＜td style={{ padding: '12px', fontSize: '14px' }}＞{s.gender}＜/td＞
+                        ＜td style={{ padding: '12px', fontSize: '14px' }}＞{s.class_name}＜/td＞
+                        ＜td style={{ padding: '12px', fontSize: '14px' }}＞{s.admission_no}＜/td＞
+                      ＜/tr＞
                     ))
                   )}
-                &lt;/tbody&gt;
-              &lt;/table&gt;
-            &lt;/div&gt;
-          &lt;/div&gt;
+                ＜/tbody＞
+              ＜/table＞
+            ＜/div＞
+          ＜/div＞
         );
 
       case 'teachers':
         return (
-          &lt;div&gt;
-            &lt;h2 style={{ color: '#16a34a', marginBottom: '20px', fontSize: '22px' }}&gt;{t('teachers')}&lt;/h2&gt;
-            &lt;div style={{ overflowX: 'auto' }}&gt;
-              &lt;table style={{ width: '100%', borderCollapse: 'collapse', backgroundColor: 'white', borderRadius: '8px', overflow: 'hidden' }}&gt;
-                &lt;thead&gt;
-                  &lt;tr style={{ backgroundColor: '#16a34a', color: 'white' }}&gt;
-                    &lt;th style={{ padding: '12px', textAlign: 'left', fontSize: '14px' }}&gt;#&lt;/th&gt;
-                    &lt;th style={{ padding: '12px', textAlign: 'left', fontSize: '14px' }}&gt;{t('fullName')}&lt;/th&gt;
-                    &lt;th style={{ padding: '12px', textAlign: 'left', fontSize: '14px' }}&gt;Subject&lt;/th&gt;
-                  &lt;/tr&gt;
-                &lt;/thead&gt;
-                &lt;tbody&gt;
+          ＜div＞
+            ＜h2 style={{ color: '#16a34a', marginBottom: '20px', fontSize: '22px' }}＞{t('teachers')}＜/h2＞
+            ＜div style={{ overflowX: 'auto' }}＞
+              ＜table style={{ width: '100%', borderCollapse: 'collapse', backgroundColor: 'white', borderRadius: '8px', overflow: 'hidden' }}＞
+                ＜thead＞
+                  ＜tr style={{ backgroundColor: '#16a34a', color: 'white' }}＞
+                    ＜th style={{ padding: '12px', textAlign: 'left', fontSize: '14px' }}＞#＜/th＞
+                    ＜th style={{ padding: '12px', textAlign: 'left', fontSize: '14px' }}＞{t('fullName')}＜/th＞
+                    ＜th style={{ padding: '12px', textAlign: 'left', fontSize: '14px' }}＞Subject＜/th＞
+                  ＜/tr＞
+                ＜/thead＞
+                ＜tbody＞
                   {teachers.length === 0 ? (
-                    &lt;tr&gt;
-                      &lt;td colSpan={3} style={{ padding: '20px', textAlign: 'center', color: '#6b7280' }}&gt;
+                    ＜tr＞
+                      ＜td colSpan={3} style={{ padding: '20px', textAlign: 'center', color: '#6b7280' }}＞
                         No teachers found.
-                      &lt;/td&gt;
-                    &lt;/tr&gt;
+                      ＜/td＞
+                    ＜/tr＞
                   ) : (
-                    teachers.map((t2, i) =&gt; (
-                      &lt;tr key={t2.id} style={{ borderBottom: '1px solid #e5e7eb' }}&gt;
-                        &lt;td style={{ padding: '12px', fontSize: '14px' }}&gt;{i + 1}&lt;/td&gt;
-                        &lt;td style={{ padding: '12px', fontSize: '14px' }}&gt;{t2.full_name}&lt;/td&gt;
-                        &lt;td style={{ padding: '12px', fontSize: '14px' }}&gt;{t2.subject}&lt;/td&gt;
-                      &lt;/tr&gt;
+                    teachers.map((t2, i) =＞ (
+                      ＜tr key={t2.id} style={{ borderBottom: '1px solid #e5e7eb' }}＞
+                        ＜td style={{ padding: '12px', fontSize: '14px' }}＞{i + 1}＜/td＞
+                        ＜td style={{ padding: '12px', fontSize: '14px' }}＞{t2.full_name}＜/td＞
+                        ＜td style={{ padding: '12px', fontSize: '14px' }}＞{t2.subject}＜/td＞
+                      ＜/tr＞
                     ))
                   )}
-                &lt;/tbody&gt;
-              &lt;/table&gt;
-            &lt;/div&gt;
-          &lt;/div&gt;
+                ＜/tbody＞
+              ＜/table＞
+            ＜/div＞
+          ＜/div＞
         );
 
       case 'classes':
         return (
-          &lt;div&gt;
-            &lt;h2 style={{ color: '#16a34a', marginBottom: '20px', fontSize: '22px' }}&gt;{t('classes')}&lt;/h2&gt;
-            &lt;div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '12px' }}&gt;
-              {CLASS_OPTIONS.map((c) =&gt; {
-                const count = students.filter((s) =&gt; s.class_name === c).length;
+          ＜div＞
+            ＜h2 style={{ color: '#16a34a', marginBottom: '20px', fontSize: '22px' }}＞{t('classes')}＜/h2＞
+            ＜div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '12px' }}＞
+              {CLASS_OPTIONS.map((c) =＞ {
+                const count = students.filter((s) =＞ s.class_name === c).length;
                 return (
-                  &lt;div key={c} style={{ backgroundColor: '#dcfce7', borderRadius: '10px', padding: '20px', textAlign: 'center' }}&gt;
-                    &lt;p style={{ fontSize: '18px', fontWeight: 'bold', color: '#16a34a', margin: 0 }}&gt;{c}&lt;/p&gt;
-                    &lt;p style={{ color: '#374151', marginTop: '8px', fontSize: '14px' }}&gt;{count} {t('students')}&lt;/p&gt;
-                  &lt;/div&gt;
+                  ＜div key={c} style={{ backgroundColor: '#dcfce7', borderRadius: '10px', padding: '20px', textAlign: 'center' }}＞
+                    ＜p style={{ fontSize: '18px', fontWeight: 'bold', color: '#16a34a', margin: 0 }}＞{c}＜/p＞
+                    ＜p style={{ color: '#374151', marginTop: '8px', fontSize: '14px' }}＞{count} {t('students')}＜/p＞
+                  ＜/div＞
                 );
               })}
-            &lt;/div&gt;
-          &lt;/div&gt;
+            ＜/div＞
+          ＜/div＞
         );
 
       default:
         return (
-          &lt;div style={{ padding: '40px', textAlign: 'center' }}&gt;
-            &lt;p style={{ color: '#6b7280', fontSize: '18px' }}&gt;Module setup pending&lt;/p&gt;
-          &lt;/div&gt;
+          ＜div style={{ padding: '40px', textAlign: 'center' }}＞
+            ＜p style={{ color: '#6b7280', fontSize: '18px' }}＞Module setup pending＜/p＞
+          ＜/div＞
         );
     }
   };
 
   return (
-    &lt;div style={{ display: 'flex', minHeight: '100vh', backgroundColor: '#f0fdf4', fontFamily: 'system-ui, sans-serif' }}&gt;
-      &lt;div
+    ＜div style={{ display: 'flex', minHeight: '100vh', backgroundColor: '#f0fdf4', fontFamily: 'system-ui, sans-serif' }}＞
+      ＜div
         style={{
           width: sidebarOpen ? '240px' : '0',
           overflow: 'hidden',
@@ -429,15 +429,15 @@ export default function Home() {
           height: '100vh',
           zIndex: 10,
         }}
-      &gt;
-        &lt;div style={{ padding: '20px', borderBottom: '1px solid #15803d' }}&gt;
-          &lt;h1 style={{ fontSize: '18px', fontWeight: 'bold', margin: 0 }}&gt;IKHLAAS School&lt;/h1&gt;
-        &lt;/div&gt;
-        &lt;nav style={{ padding: '12px 0' }}&gt;
-          {navItems.map((item) =&gt; (
-            &lt;button
+      ＞
+        ＜div style={{ padding: '20px', borderBottom: '1px solid #15803d' }}＞
+          ＜h1 style={{ fontSize: '18px', fontWeight: 'bold', margin: 0 }}＞IKHLAAS School＜/h1＞
+        ＜/div＞
+        ＜nav style={{ padding: '12px 0' }}＞
+          {navItems.map((item) =＞ (
+            ＜button
               key={item.key}
-              onClick={() =&gt; { setPage(item.key); setSidebarOpen(false); }}
+              onClick={() =＞ { setPage(item.key); setSidebarOpen(false); }}
               style={{
                 display: 'block',
                 width: '100%',
@@ -449,41 +449,41 @@ export default function Home() {
                 cursor: 'pointer',
                 fontSize: '14px',
               }}
-            &gt;
+            ＞
               {item.label}
-            &lt;/button&gt;
+            ＜/button＞
           ))}
-        &lt;/nav&gt;
-      &lt;/div&gt;
+        ＜/nav＞
+      ＜/div＞
 
-      &lt;div style={{ flex: 1, marginLeft: sidebarOpen ? '240px' : '0', transition: 'margin-left 0.3s' }}&gt;
-        &lt;header style={{ backgroundColor: 'white', padding: '12px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}&gt;
-          &lt;button
-            onClick={() =&gt; setSidebarOpen(!sidebarOpen)}
+      ＜div style={{ flex: 1, marginLeft: sidebarOpen ? '240px' : '0', transition: 'margin-left 0.3s' }}＞
+        ＜header style={{ backgroundColor: 'white', padding: '12px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}＞
+          ＜button
+            onClick={() =＞ setSidebarOpen(!sidebarOpen)}
             style={{ background: 'none', border: 'none', fontSize: '20px', cursor: 'pointer', color: '#16a34a' }}
-          &gt;
+          ＞
             ☰
-          &lt;/button&gt;
-          &lt;div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}&gt;
-            &lt;button
-              onClick={() =&gt; setLang(lang === 'en' ? 'so' : 'en')}
+          ＜/button＞
+          ＜div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}＞
+            ＜button
+              onClick={() =＞ setLang(lang === 'en' ? 'so' : 'en')}
               style={{ padding: '4px 10px', backgroundColor: '#dcfce7', border: 'none', borderRadius: '6px', cursor: 'pointer', color: '#16a34a', fontWeight: 'bold', fontSize: '12px' }}
-            &gt;
+            ＞
               {lang === 'en' ? 'Soomaali' : 'English'}
-            &lt;/button&gt;
-            &lt;span style={{ fontSize: '14px', color: '#374151' }}&gt;{user.email}&lt;/span&gt;
-            &lt;button
+            ＜/button＞
+            ＜span style={{ fontSize: '14px', color: '#374151' }}＞{user.email}＜/span＞
+            ＜button
               onClick={handleSignOut}
               style={{ padding: '6px 14px', backgroundColor: '#dc2626', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer', fontSize: '13px' }}
-            &gt;
+            ＞
               {t('signOut')}
-            &lt;/button&gt;
-          &lt;/div&gt;
-        &lt;/header&gt;
-        &lt;main style={{ padding: '24px' }}&gt;
+            ＜/button＞
+          ＜/div＞
+        ＜/header＞
+        ＜main style={{ padding: '24px' }}＞
           {renderContent()}
-        &lt;/main&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
+        ＜/main＞
+      ＜/div＞
+    ＜/div＞
   );
     }
