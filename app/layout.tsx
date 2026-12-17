@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -6,10 +7,10 @@ export const metadata: Metadata = {
   description: 'IKHLAAS PRIMARY, INTERMEDIATE & KG SCHOOL'
 };
 
-export default function RootLayout({children}: Readonly&lt;{children: React.ReactNode}>) {
+export default function RootLayout({children}: Readonly&lt;{children: React.ReactNode}&gt;) {
   return (
-    &lt;html lang='en'>
-      &lt;body>{children}&lt;/body>
-    &lt;/html>
+    &lt;html lang='en'&gt;
+      &lt;body&gt;{children}&lt;/body&gt;
+    &lt;/html&gt;
   );
 }
